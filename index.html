@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop Sales & Menu Analytics Dashboard</title>
+  <meta name="description" content="Interactive visual dashboard and SQL analytics report for Coffee Shop Sales & Menu performance.">
+  
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div class="brand-text">
+          <h1>BrewMetrics Analytics</h1>
+          <span class="subtitle">Coffee Shop Sales & Menu Analytics Report</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="date-badge">
+          <i class="fa-regular fa-calendar-check"></i> Oct 13 – Oct 26, 2025
+        </div>
+        <a href="coffee_shop_sales_analytics.xlsx" download class="btn btn-primary" id="btn-download-excel">
+          <i class="fa-solid fa-file-excel"></i> Download Excel Deliverable
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Executive KPI Cards Grid -->
+      <section class="kpi-grid">
+        <div class="kpi-card gold-glow">
+          <div class="kpi-icon">
+            <i class="fa-solid fa-dollar-sign"></i>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-title">Total Revenue</span>
+            <div class="kpi-value" id="kpi-total-revenue">$2,663.00</div>
+            <span class="kpi-subtext"><i class="fa-solid fa-arrow-trend-up"></i> Across 14 operational days</span>
+          </div>
+        </div>
+
+        <div class="kpi-card blue-glow">
+          <div class="kpi-icon">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-title">Total Items Sold</span>
+            <div class="kpi-value" id="kpi-total-units">504 units</div>
+            <span class="kpi-subtext"><i class="fa-solid fa-utensils"></i> Across 13 menu items</span>
+          </div>
+        </div>
+
+        <div class="kpi-card green-glow">
+          <div class="kpi-icon">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-title">Average Order Value (AOV)</span>
+            <div class="kpi-value" id="kpi-aov">$29.26</div>
+            <span class="kpi-subtext"><i class="fa-solid fa-user-check"></i> 91 total customer transactions</span>
+          </div>
+        </div>
+
+        <div class="kpi-card purple-glow">
+          <div class="kpi-icon">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-title">#1 Best Selling Item</span>
+            <div class="kpi-value" id="kpi-top-item">Iced Caramel Latte</div>
+            <span class="kpi-subtext"><i class="fa-solid fa-fire"></i> 112 units sold ($616.00 revenue)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1: Bar & Donut -->
+      <section class="charts-row">
+        <div class="chart-card flex-2">
+          <div class="card-header">
+            <div>
+              <h2><i class="fa-solid fa-chart-column"></i> Top 5 Best-Selling Items by Revenue</h2>
+              <p class="card-subtitle">Highest grossing menu items across the entire period</p>
+            </div>
+            <span class="badge badge-accent">Question 1 & Bonus</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="topItemsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card flex-1">
+          <div class="card-header">
+            <div>
+              <h2><i class="fa-solid fa-chart-pie"></i> Category Revenue Share</h2>
+              <p class="card-subtitle">Beverage vs. Bakery vs. Snacks</p>
+            </div>
+            <span class="badge badge-info">Question 2</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 2: Busiest Days & Recommendations -->
+      <section class="charts-row">
+        <div class="chart-card flex-2">
+          <div class="card-header">
+            <div>
+              <h2><i class="fa-solid fa-calendar-week"></i> Busiest Days Analysis</h2>
+              <p class="card-subtitle">Daily revenue and total item volume by day of week</p>
+            </div>
+            <span class="badge badge-success">Question 3</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="busiestDaysChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card flex-1 executive-insights-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-lightbulb"></i> Manager Insights</h2>
+          </div>
+          <div class="insights-list">
+            <div class="insight-item danger">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <strong>Low Performers Alert (Q4)</strong>
+                <p>Veggie Pretzel Bites had 0 sales, Chamomile Tea had 1, Matcha Cookie had 2. Replace or bundle them!</p>
+              </div>
+            </div>
+            <div class="insight-item success">
+              <i class="fa-solid fa-star"></i>
+              <div>
+                <strong>Beverage Empire (Q2)</strong>
+                <p>Beverages account for 46.0% ($1,226.00) of total revenue. Cold Brew & Iced Caramel Latte lead.</p>
+              </div>
+            </div>
+            <div class="insight-item warning">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Weekend Peak Surge (Q3)</strong>
+                <p>Saturday ($672.50) and Friday ($576.00) generate 46.9% of weekly sales. Staff up accordingly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Data Explorer Section -->
+      <section class="data-section">
+        <div class="section-header-tabs">
+          <div class="tab-buttons" role="tablist">
+            <button class="tab-btn active" data-tab="q1" id="tab-q1-btn">
+              <i class="fa-solid fa-trophy"></i> Q1: Top Best-Sellers
+            </button>
+            <button class="tab-btn" data-tab="q2" id="tab-q2-btn">
+              <i class="fa-solid fa-pie-chart"></i> Q2: Category Breakdown
+            </button>
+            <button class="tab-btn" data-tab="q3" id="tab-q3-btn">
+              <i class="fa-solid fa-calendar-day"></i> Q3: Busiest Days
+            </button>
+            <button class="tab-btn" data-tab="q4" id="tab-q4-btn">
+              <i class="fa-solid fa-circle-down"></i> Q4: Low-Performing Items
+            </button>
+            <button class="tab-btn" data-tab="sql" id="tab-sql-btn">
+              <i class="fa-solid fa-code"></i> View SQL Queries
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-content-container">
+          <!-- Q1 Content -->
+          <div class="tab-pane active" id="pane-q1">
+            <div class="pane-header">
+              <h3><i class="fa-solid fa-trophy text-gold"></i> Top 3 Best-Selling Items (by Volume)</h3>
+              <p>Items ordered most frequently by coffee shop customers.</p>
+            </div>
+            <div class="table-wrapper">
+              <table class="styled-table" id="table-q1">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Item ID</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Total Units Sold</th>
+                    <th>Total Revenue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Q2 Content -->
+          <div class="tab-pane" id="pane-q2">
+            <div class="pane-header">
+              <h3><i class="fa-solid fa-chart-pie text-blue"></i> Category Revenue & Share Breakdown</h3>
+              <p>Detailed performance comparing Beverages, Snacks, and Bakery items.</p>
+            </div>
+            <div class="table-wrapper">
+              <table class="styled-table" id="table-q2">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Total Items Sold</th>
+                    <th>Category Revenue</th>
+                    <th>Revenue Share (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Q3 Content -->
+          <div class="tab-pane" id="pane-q3">
+            <div class="pane-header">
+              <h3><i class="fa-solid fa-calendar-days text-green"></i> Daily Revenue Ranking by Day of Week</h3>
+              <p>Identifies peak customer foot-traffic and highest revenue days.</p>
+            </div>
+            <div class="table-wrapper">
+              <table class="styled-table" id="table-q3">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Day of Week</th>
+                    <th>Total Orders</th>
+                    <th>Items Sold</th>
+                    <th>Daily Revenue</th>
+                    <th>Avg Order Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Q4 Content -->
+          <div class="tab-pane" id="pane-q4">
+            <div class="pane-header">
+              <h3><i class="fa-solid fa-triangle-exclamation text-red"></i> Underperforming Items (< 5 Total Sales)</h3>
+              <p>Items requiring menu redesign, pricing adjustments, or promotional bundling.</p>
+            </div>
+            <div class="table-wrapper">
+              <table class="styled-table" id="table-q4">
+                <thead>
+                  <tr>
+                    <th>Item ID</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Unit Price</th>
+                    <th>Total Units Sold</th>
+                    <th>Total Revenue</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SQL Queries Tab -->
+          <div class="tab-pane" id="pane-sql">
+            <div class="pane-header">
+              <h3><i class="fa-solid fa-terminal text-purple"></i> Authoritative SQL Analytics Queries</h3>
+              <p>All queries tested against SQLite <code>coffee_shop.db</code>.</p>
+            </div>
+            <div class="sql-accordion">
+              <div class="sql-block">
+                <div class="sql-title"><i class="fa-solid fa-database"></i> Question 1: Top Best-Sellers (SUM, GROUP BY, ORDER BY DESC, LIMIT 3)</div>
+                <pre><code>SELECT 
+    m.item_id,
+    m.item_name,
+    m.category,
+    SUM(s.quantity) AS total_quantity_sold,
+    ROUND(SUM(s.quantity * m.price), 2) AS total_revenue
+FROM sales s
+JOIN menu m ON s.item_id = m.item_id
+GROUP BY m.item_id, m.item_name, m.category
+ORDER BY total_quantity_sold DESC
+LIMIT 3;</code></pre>
+              </div>
+
+              <div class="sql-block">
+                <div class="sql-title"><i class="fa-solid fa-database"></i> Question 2: Category Revenue Breakdown (INNER JOIN, SUM, Percentage Subquery)</div>
+                <pre><code>SELECT 
+    m.category,
+    SUM(s.quantity) AS total_items_sold,
+    ROUND(SUM(s.quantity * m.price), 2) AS category_revenue,
+    ROUND(
+        SUM(s.quantity * m.price) * 100.0 / (
+            SELECT SUM(s2.quantity * m2.price) 
+            FROM sales s2 
+            JOIN menu m2 ON s2.item_id = m2.item_id
+        ), 2
+    ) AS revenue_percentage
+FROM sales s
+INNER JOIN menu m ON s.item_id = m.item_id
+GROUP BY m.category
+ORDER BY category_revenue DESC;</code></pre>
+              </div>
+
+              <div class="sql-block">
+                <div class="sql-title"><i class="fa-solid fa-database"></i> Question 3: Busiest Days (Date Functions, CASE strftime('%w'), GROUP BY)</div>
+                <pre><code>SELECT 
+    CASE strftime('%w', s.order_date)
+        WHEN '0' THEN 'Sunday'
+        WHEN '1' THEN 'Monday'
+        WHEN '2' THEN 'Tuesday'
+        WHEN '3' THEN 'Wednesday'
+        WHEN '4' THEN 'Thursday'
+        WHEN '5' THEN 'Friday'
+        WHEN '6' THEN 'Saturday'
+    END AS day_of_week,
+    COUNT(DISTINCT s.order_id) AS total_orders,
+    SUM(s.quantity) AS items_sold,
+    ROUND(SUM(s.quantity * m.price), 2) AS daily_revenue
+FROM sales s
+JOIN menu m ON s.item_id = m.item_id
+GROUP BY day_of_week, strftime('%w', s.order_date)
+ORDER BY daily_revenue DESC;</code></pre>
+              </div>
+
+              <div class="sql-block">
+                <div class="sql-title"><i class="fa-solid fa-database"></i> Question 4: Low-Performing Items (LEFT JOIN, HAVING SUM < 5)</div>
+                <pre><code>SELECT 
+    m.item_id,
+    m.item_name,
+    m.category,
+    m.price,
+    COALESCE(SUM(s.quantity), 0) AS total_quantity_sold,
+    ROUND(COALESCE(SUM(s.quantity * m.price), 0), 2) AS total_revenue
+FROM menu m
+LEFT JOIN sales s ON m.item_id = s.item_id
+GROUP BY m.item_id, m.item_name, m.category, m.price
+HAVING COALESCE(SUM(s.quantity), 0) < 5
+ORDER BY total_quantity_sold ASC;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Coffee Shop Sales & Menu Analytics | Prepared with SQL, Python, Excel & HTML Dashboard</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
