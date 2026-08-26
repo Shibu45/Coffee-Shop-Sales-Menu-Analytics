@@ -140,6 +140,7 @@ ORDER BY total_quantity_sold ASC;
 3. **Matcha Cookie** (Bakery, $3.00): **2 sales** ($6.00 revenue)
 
 ---
+![image alt](9https://github.com/Shibu45/Coffee-Shop-Sales-Menu-Analytics/blob/main/Screenshot%202026-08-26%20131302.png?raw=true)
 
 ## Deliverables & Project Architecture
 
