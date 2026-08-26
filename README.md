@@ -16,6 +16,7 @@ During the two-week observation period (**October 13 – October 26, 2025**), th
 | **Average Order Value (AOV)** | **$29.26** | Strong ticket size driven by food + beverage combos |
 
 ---
+![image alt](https://raw.githubusercontent.com/Shibu45/Coffee-Shop-Sales-Menu-Analytics/c215f53edc03d99b03fcd3a4762c61f211fa0f9d/Screenshot%202026-08-26%20131243.png)
 
 ## 4 Key Analytics Questions & SQL Solutions
 
