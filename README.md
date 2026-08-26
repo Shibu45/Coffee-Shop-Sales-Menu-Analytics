@@ -75,6 +75,7 @@ ORDER BY category_revenue DESC;
 * **Bakery**: 160 units | **$623.50 revenue** | **23.41% of total**
 
 ---
+![image alt](https://github.com/Shibu45/Coffee-Shop-Sales-Menu-Analytics/blob/main/Screenshot%202026-08-26%20131302.png?raw=true)
 
 ### Question 3: Busiest Days
 *Which day of the week brings in the highest daily revenue?*
@@ -140,8 +141,7 @@ ORDER BY total_quantity_sold ASC;
 3. **Matcha Cookie** (Bakery, $3.00): **2 sales** ($6.00 revenue)
 
 ---
-![image alt](9https://github.com/Shibu45/Coffee-Shop-Sales-Menu-Analytics/blob/main/Screenshot%202026-08-26%20131302.png?raw=true)
-
+ 
 ## Deliverables & Project Architecture
 
 ```
